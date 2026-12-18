@@ -124,6 +124,9 @@ fn main() -> io::Result<()> {
     if let Some(warning) = warning {
         eprintln!("Warning: {warning}");
     }
+    for warning in numr_core::register_configured_crypto(&settings.crypto) {
+        eprintln!("Warning: {warning}");
+    }
 
     let mut engine = Engine::new();
     let cache_age = match engine.load_rates_from_cache_with_age() {
